@@ -1,6 +1,7 @@
 from collections import Counter, defaultdict
 from heapq import heappop, heappush
 from .contracts import outlet
+from ..depot_routes.transitions import HANDOVER_PENALTY
 
 def select_representatives(frame, versions):
     proof = outlet(frame, versions)
@@ -32,7 +33,14 @@ def select_representatives(frame, versions):
 def operational_priority(option, frame):
     at = frame.demand.at
     request = frame.demand.packing_details
-    return (-min(option.packing_details.get('packing', {}).get('clearance_cm', [0])), option.packing_details.get('transfer_cost', 10**5), -option.score, option.ref)
+    details = option.packing_details
+    clearance = min(details.get('packing', {}).get('clearance_cm', [0]))
+    # 箱型排序兼顾运距与交接风险：与候选打分使用同一条交接路线的
+    # distance + HANDOVER_PENALTY * handovers 广义路程。
+    distance = details.get('transfer_cost', 10**5)
+    handovers = details.get('transfer_handovers', 0) or 0
+    route_risk = float(distance) + HANDOVER_PENALTY * int(handovers)
+    return (-clearance, route_risk, -option.score, option.ref)
 
 
 def finalize(frame, proof, delivered):
@@ -43,12 +51,20 @@ def finalize(frame, proof, delivered):
     publication_record(frame)
 
 
-RESULT_KEYS = ('depot', 'packing', 'eligibility', 'warehouse_transfer', 'recall', 'criteria', 'source_trace')
+RESULT_KEYS = ('depot', 'packing', 'eligibility', 'warehouse_transfer', 'recall', 'criteria', 'source_trace',
+               'transfer_cost', 'transfer_path', 'transfer_hops', 'transfer_handovers', 'handover_route')
 
 
 def result_record(entry, frame):
     record = entry.deliver(RESULT_KEYS)
-    record['rentable_crate'] = {'bin': entry.ref, 'handoff_depot': entry.packing_details.get('depot'), 'packing': entry.packing_details.get('packing')}
+    route = entry.packing_details.get('handover_route')
+    if route is not None:
+        # handover_route 为规范字段；handoff_route 与 rentable_crate.handoff_depot
+        # 的既有命名保持同一对象，便于租配入口按交接路线消费。
+        record['handoff_route'] = route
+    record['rentable_crate'] = {'bin': entry.ref, 'handoff_depot': entry.packing_details.get('depot'),
+                                 'packing': entry.packing_details.get('packing'),
+                                 'handover_route': route, 'handoff_route': route}
     return record
 
 

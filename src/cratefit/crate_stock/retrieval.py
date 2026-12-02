@@ -53,13 +53,30 @@ DOMAIN_WEIGHT = 0.9
 DOMAIN_LABEL = 'depot_routes'
 
 def domain_lane(frame, inventory):
+    choices = frame.internal.get('route_choices') or {}
     paths = frame.internal.get('route_distance', {})
     offered = frame.demand.packing_details.get('sculpture_cm', [])
-    if not isinstance(offered, list) or len(offered) != 3 or any(type(value) not in (int, float) for value in offered):
+    # CrateRequest.parse 会把尺寸规范化为 tuple；这里同时接受 list/tuple。
+    if not isinstance(offered, (list, tuple)) or len(offered) != 3 or \
+            any(type(value) not in (int, float) or isinstance(value, bool) for value in offered):
         return ()
-    return ordered((1 / (1 + paths[row.packing_details['depot']][0]), row.ref)
-                   for row in inventory.values() if row.packing_details.get('depot') in paths
-                   and all(edge <= wall for edge, wall in zip(sorted(offered), sorted(row.packing_details.get('inside_cm', ())))))
+    fitted = []
+    for row in inventory.values():
+        depot = row.packing_details.get('depot')
+        choice = choices.get(depot)
+        if choice is not None:
+            # 召回通道按运距排序；交接风险在 depot_routes 打分与签发排序中折算。
+            distance = choice.distance
+        elif depot in paths:
+            distance = paths[depot][0]
+        else:
+            # 运距预算内没有合法路线（含停用路段导致不可达）的仓点不进独立召回。
+            continue
+        walls = row.packing_details.get('inside_cm', ())
+        if not all(edge <= wall for edge, wall in zip(sorted(offered), sorted(walls))):
+            continue
+        fitted.append((1 / (1 + distance), row.ref))
+    return ordered(fitted)
 
 
 def ordered(scored):

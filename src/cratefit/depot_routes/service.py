@@ -3,7 +3,7 @@ import json
 
 from ..schema import ContractError, encode, key
 from .contracts import CrateTransfer, verify
-from .transitions import assess
+from .transitions import assess, prepare_plan
 
 STAGE = 'depot_routes'
 
@@ -39,14 +39,7 @@ def evaluate(frame, source):
     assess(frame, decoded)
 
 
-
-from .transitions import shortest
-from .contracts import applicable
-
-
 def prepare(frame, candidates):
-    edges = applicable(frame, [CrateTransfer.parse(raw) for raw in candidates])
-    if edges:
-        start = key(frame.demand.packing_details.get('pickup_depot', edges[0].values['origin']))
-        scope = min(edge.values['cap'] for edge in edges)
-        frame.internal['route_distance'] = shortest(start, edges, scope)
+    # 租配入口在仓点召回之前规划唯一交接路线；召回、打分与签发共用该计划。
+    rows = [CrateTransfer.parse(raw) for raw in candidates]
+    return prepare_plan(frame, rows)

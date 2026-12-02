@@ -24,3 +24,15 @@
 | TRAP-26 | 两个调用方不能用同一旧版本各自推进发布。 | `src/cratefit/desk.py` | `tests/test_release_lifecycle.py::TestReleaseLifecycle::test_stale_revision_does_not_publish` |
 | TRAP-14 | 同一批内重复业务键被一并隔离。 | `src/cratefit/packing_dictionary/service.py` | `tests/test_packing_dictionary.py::TestBusinessRules::test_reject_duplicate_references` |
 | TRAP-20 | 存在环时只保留已经确定的最短合法路径。 | `src/cratefit/depot_routes/transitions.py` | `tests/test_depot_routes.py::TestBusinessRules::test_transfer_cycle` |
+
+## 交接路线调度（布展租配入口）
+
+`fit-crate` 在词语召回前由 `depot_routes.prepare` 按当前生效通道规则与本单 `facts.haul_distance_cap` 规划唯一路线（`RouteChoice`），仓点独立召回、候选打分（`warehouse_transfer` 信号与 `crate_quote.publication.operational_priority` 排序）和签发推荐单（`handover_route` / `handoff_route` 与 `transfer_path`）共用同一计划。
+
+| 业务边界 | 处理位置 | 回归测试 |
+|---|---|---|
+| 跨仓箱不命中查词，只要预算内有路就从仓点通道召回（尺寸仍需容得下展品）。 | `src/cratefit/crate_stock/retrieval.py::domain_lane` | `tests/test_route_dispatch.py::SampleScenarioRegression::test_seed_demand_recalls_unmatched_crate_via_depot_and_attaches_routes` |
+| 通道规则更新停用路段（窗口关闭或删除）后经该路段的路线失效；仍有替代路线的箱改走新路并出单。 | `src/cratefit/depot_routes/transitions.py::plan_routes` | `tests/test_route_dispatch.py::RouteDispatchEndToEnd::test_closed_segment_invalidates_route_but_alternative_recalls_unmatched_crate` |
+| 运距预算内找不到路线的箱直接淘汰（词语命中时计 `depot_out_of_range`）；预算边界含等号。 | `src/cratefit/depot_routes/transitions.py::route_budget` `evaluate_transfers` | `tests/test_route_dispatch.py::RouteDispatchEndToEnd::test_budget_without_route_eliminates_crate`、`RouteEngineUnit::test_request_budget_overrides_edge_caps_and_boundary_is_inclusive` |
+| 近路多一次中转交接与直达多占运距的权衡：路线广义路程 = 运距 + `HANDOVER_PENALTY * handovers`，排序同时使用路程与交接风险。 | `src/cratefit/depot_routes/transitions.py::RouteChoice`、`src/cratefit/crate_quote/publication.py::operational_priority` | `tests/test_route_dispatch.py::RouteDispatchEndToEnd::test_ranking_balances_distance_and_handover_risk`、`RouteEngineUnit::test_route_choice_balances_distance_and_handovers` |
+| 签发推荐单的交接路线必须与打分时使用的那条一致（同一 `RouteChoice`，结果与 `context.route_dispatch` 逐条相等）。 | `src/cratefit/crate_quote/publication.py::result_record` | `tests/test_route_dispatch.py::RouteDispatchEndToEnd::test_recommendation_carries_the_same_route_used_for_scoring` |
