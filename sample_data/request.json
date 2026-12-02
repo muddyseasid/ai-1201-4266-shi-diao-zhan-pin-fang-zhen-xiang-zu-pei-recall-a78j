@@ -1,0 +1,19 @@
+{
+  "query": "石雕 防震箱 竖放",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "pickup_depot": "gallery-east",
+    "sculpture_cm": [
+      58,
+      42,
+      36
+    ],
+    "handling_mode": "upright",
+    "required_crates": 2.0,
+    "haul_distance_cap": 24.0,
+    "sculpture_weight": 60.0
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "packing_dictionary": [
+        {
+          "ref": "desk-phrase",
+          "form": "石雕",
+          "expansions": [
+            "展品箱"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "竖放",
+          "expansions": [
+            "stonecrate"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "crate_stock": [
+        {
+          "ref": "replacement-a",
+          "label": "库东竖放内撑箱",
+          "group": "north",
+          "field": "展品箱 防震衬垫。石雕 防震箱 竖放。",
+          "keywords": [
+            "展品箱",
+            "防震衬垫",
+            "stonecrate"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "depot": "gallery-east",
+          "inside_cm": [
+            76,
+            55,
+            49
+          ],
+          "handling": [
+            "upright"
+          ],
+          "available_crates": 2.0,
+          "rack_width": 78.0,
+          "depot_fee": 36.0,
+          "depot_distance": 24.0,
+          "dock_height": 82.0,
+          "dock_access": 120.0,
+          "stack_movements": 4.0,
+          "deflection": 3.0,
+          "payload_kg": 60.0,
+          "wall_density": 42.0,
+          "internal_anchor": 4.0,
+          "tilt_margin": 12.0,
+          "forklift_opening": 61.0,
+          "crew_required": 2.0,
+          "lift_rating": 55.0,
+          "check_cycle": 15.0,
+          "damping_index": 6.0,
+          "repair_wait": 4.0,
+          "shock_count": 1.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "装卸台可转向防震箱",
+          "group": "south",
+          "field": "装卸台可转向防震箱",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "depot": "depot-b",
+          "inside_cm": [
+            56,
+            80,
+            61
+          ],
+          "handling": [
+            "upright"
+          ],
+          "available_crates": 3.0,
+          "rack_width": 71.25,
+          "depot_fee": 30.5,
+          "depot_distance": 20.0,
+          "dock_height": 77.5,
+          "dock_access": 128.0,
+          "stack_movements": 3.0,
+          "deflection": 2.25,
+          "payload_kg": 68.75,
+          "wall_density": 38.25,
+          "internal_anchor": 5.0,
+          "tilt_margin": 14.0,
+          "forklift_opening": 66.75,
+          "crew_required": 2.0,
+          "lift_rating": 63.75,
+          "check_cycle": 12.0,
+          "damping_index": 7.0,
+          "repair_wait": 3.0,
+          "shock_count": 0.0
+        },
+        {
+          "ref": "replacement-c",
+          "label": "巡检后暂扣衬垫箱",
+          "group": "north",
+          "field": "展品箱 防震衬垫。石雕 防震箱 竖放。",
+          "keywords": [
+            "展品箱",
+            "防震衬垫"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "depot": "depot-b-branch",
+          "inside_cm": [
+            50,
+            48,
+            40
+          ],
+          "handling": [
+            "other"
+          ],
+          "available_crates": 1.0,
+          "rack_width": 84.75,
+          "depot_fee": 41.5,
+          "depot_distance": 28.0,
+          "dock_height": 86.5,
+          "dock_access": 112.0,
+          "stack_movements": 5.0,
+          "deflection": 3.75,
+          "payload_kg": 51.25,
+          "wall_density": 45.75,
+          "internal_anchor": 3.0,
+          "tilt_margin": 10.0,
+          "forklift_opening": 55.25,
+          "crew_required": 2.0,
+          "lift_rating": 46.25,
+          "check_cycle": 18.0,
+          "damping_index": 5.0,
+          "repair_wait": 5.0,
+          "shock_count": 2.0
+        },
+        {
+          "ref": "replacement-d",
+          "label": "窄体普通木箱",
+          "group": "south",
+          "field": "防震衬垫 stonecrate。工作登记更新后生效。",
+          "keywords": [
+            "展品箱",
+            "防震衬垫"
+          ],
+          "location_code": "focus-a",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "depot": "depot-b-retired",
+          "inside_cm": [
+            85,
+            80,
+            50
+          ],
+          "handling": [
+            "upright"
+          ],
+          "available_crates": 4.0,
+          "rack_width": 132.0,
+          "depot_fee": 52.5,
+          "depot_distance": 36.0,
+          "dock_height": 118.0,
+          "dock_access": 144.0,
+          "stack_movements": 6.0,
+          "deflection": 5.25,
+          "payload_kg": 86.25,
+          "wall_density": 72.0,
+          "internal_anchor": 6.0,
+          "tilt_margin": 18.0,
+          "forklift_opening": 78.25,
+          "crew_required": 4.0,
+          "lift_rating": 81.25,
+          "check_cycle": 24.0,
+          "damping_index": 9.0,
+          "repair_wait": 7.0,
+          "shock_count": 2.0
+        }
+      ],
+      "depot_routes": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "gallery-east",
+          "target": "depot-b",
+          "cost": 12,
+          "cap": 24
+        },
+        {
+          "ref": "branch-via",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "depot-b",
+          "target": "depot-b-branch",
+          "cost": 1,
+          "cap": 24
+        },
+        {
+          "ref": "obsolete-turn",
+          "starts": 19100,
+          "weight": 0.55,
+          "origin": "gallery-east",
+          "target": "depot-b-retired",
+          "cost": 1,
+          "cap": 24,
+          "ends": 20000
+        }
+      ],
+      "cavity_fit": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "padding": 4,
+          "rotates": true,
+          "minimum": 2
+        }
+      ],
+      "handling_flags": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "offers": [
+            "upright",
+            "dolly"
+          ],
+          "requires": [
+            "upright"
+          ],
+          "unknown": false
+        }
+      ],
+      "crate_hold": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "target": "replacement-a",
+          "mode": "deny",
+          "why": "damage_hold",
+          "ends": 20000
+        }
+      ],
+      "crate_quote": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "石雕 防震箱 竖放",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "pickup_depot": "gallery-east",
+      "sculpture_cm": [
+        58,
+        42,
+        36
+      ],
+      "handling_mode": "upright",
+      "required_crates": 2.0,
+      "haul_distance_cap": 24.0,
+      "sculpture_weight": 60.0
+    }
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "新租配字典生效时同步封存损伤库箱",
+    "operations": {
+      "packing_dictionary": [
+        {
+          "ref": "desk-phrase",
+          "form": "石雕",
+          "expansions": [
+            "防震衬垫",
+            "stonecrate"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "crate_stock": [
+        {
+          "ref": "replacement-b",
+          "label": "装卸台可转向防震箱",
+          "group": "south",
+          "field": "装卸台可转向防震箱",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "depot": "depot-b",
+          "inside_cm": [
+            56,
+            80,
+            61
+          ],
+          "handling": [
+            "upright"
+          ],
+          "rack_width": 71.25,
+          "depot_fee": 30.5,
+          "dock_height": 77.5,
+          "dock_access": 128.0,
+          "stack_movements": 3.0,
+          "payload_kg": 68.75,
+          "wall_density": 38.25,
+          "internal_anchor": 5.0,
+          "tilt_margin": 14.0,
+          "forklift_opening": 66.75,
+          "crew_required": 2.0,
+          "lift_rating": 63.75,
+          "check_cycle": 12.0,
+          "damping_index": 7.0,
+          "repair_wait": 3.0,
+          "shock_count": 0.0,
+          "packing_survey": {
+            "bin_scan": "CRT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "CRT:available-crates": {
+                "unit": "件",
+                "quantity": 3.0
+              },
+              "CRT:depot-distance": {
+                "unit": "m",
+                "quantity": 20000.0
+              },
+              "CRT:deflection": {
+                "unit": "cm",
+                "quantity": 0.225
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "装卸台可转向防震箱",
+          "group": "south",
+          "field": "装卸台可转向防震箱",
+          "keywords": [
+            "auxiliary-routing"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "depot": "depot-b",
+          "inside_cm": [
+            56,
+            80,
+            61
+          ],
+          "handling": [
+            "upright"
+          ],
+          "rack_width": 71.25,
+          "depot_fee": 30.5,
+          "dock_height": 77.5,
+          "dock_access": 128.0,
+          "stack_movements": 3.0,
+          "payload_kg": 68.75,
+          "wall_density": 38.25,
+          "internal_anchor": 5.0,
+          "tilt_margin": 14.0,
+          "forklift_opening": 66.75,
+          "crew_required": 2.0,
+          "lift_rating": 63.75,
+          "check_cycle": 12.0,
+          "damping_index": 7.0,
+          "repair_wait": 3.0,
+          "shock_count": 0.0,
+          "packing_survey": {
+            "bin_scan": "CRT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "CRT:available-crates": {
+                "unit": "unknown-scale-CRT",
+                "quantity": 1
+              },
+              "CRT:depot-distance": {
+                "unit": "m",
+                "quantity": 20000.0
+              },
+              "CRT:deflection": {
+                "unit": "cm",
+                "quantity": 0.225
+              }
+            }
+          }
+        }
+      ],
+      "crate_quote": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    },
+    "withdrawals": {
+      "replacement-a": true
+    }
+  },
+  "degraded": {
+    "query": "石雕 防震箱 竖放",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "pickup_depot": "gallery-east",
+      "sculpture_cm": [
+        58,
+        42,
+        36
+      ],
+      "handling_mode": "upright",
+      "required_crates": 2.0,
+      "haul_distance_cap": 24.0,
+      "sculpture_weight": 60.0
+    }
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "石雕 防震箱 竖放",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "pickup_depot": "gallery-east",
+      "sculpture_cm": [
+        58,
+        42,
+        36
+      ],
+      "handling_mode": "upright",
+      "required_crates": 2.0,
+      "haul_distance_cap": 24.0,
+      "sculpture_weight": 60.0
+    }
+  }
+}

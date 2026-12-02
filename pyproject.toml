@@ -1,0 +1,11 @@
+[project]
+name = "cratefit"
+version = "0.1.0"
+description = "石雕展品防震箱租配召回"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
